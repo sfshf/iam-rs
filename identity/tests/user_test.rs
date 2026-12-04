@@ -2,7 +2,7 @@
 mod tests {
     use identity::user::UserServiceImpl;
     use identity::user::model::User;
-    use identity::user::repo::MockUserRepo;
+    use identity::user::pg_repo::MockUserRepo;
     use proto::identity::GetUserRequest;
     use proto::identity::user_service_server::UserService;
     use std::sync::Arc;

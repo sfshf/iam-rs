@@ -2,7 +2,7 @@ use crate::user::model::*;
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
 use mockall::automock;
-use sqlx::{Pool, Postgres, QueryBuilder};
+use sqlx::{Connection, Pool, Postgres, QueryBuilder, Transaction};
 use std::error::Error;
 
 pub struct UserQueries {
@@ -24,13 +24,13 @@ pub trait UserRepo: Send + Sync {
     async fn get_user_by_username(&self, username: &str) -> Result<Option<User>, Box<dyn Error>>;
 }
 
-/// PgUserRepo is a concrete implementation of the UserRepo trait that interacts with a PostgreSQL database.
+/// UserRepoImpl is a concrete implementation of the UserRepo trait that interacts with a PostgreSQL database.
 #[derive(Clone)]
-pub struct PgUserRepo {
-    pub pool: Pool<Postgres>,
+pub struct UserRepoImpl {
+    pool: Pool<Postgres>,
 }
 
-impl PgUserRepo {
+impl UserRepoImpl {
     pub fn new(pool: Pool<Postgres>) -> Self {
         Self { pool }
     }
@@ -80,13 +80,15 @@ impl PgUserRepo {
 }
 
 #[async_trait::async_trait]
-impl UserRepo for PgUserRepo {
+impl UserRepo for UserRepoImpl {
     async fn count_user(&self, queries: UserQueries) -> Result<i64, Box<dyn Error>> {
         let mut builder = QueryBuilder::<Postgres>::new("SELECT COUNT(*) FROM t_user WHERE 1=1");
         self.apply_user_filters(&mut builder, &queries);
+        let mut conn = self.pool.acquire().await.unwrap();
+        let mut tx = conn.begin().await.unwrap();
         builder
             .build_query_scalar::<i64>()
-            .fetch_one(&self.pool)
+            .fetch_one(&mut *tx)
             .await
             .map_err(|e| Box::new(e) as Box<dyn Error>)
     }

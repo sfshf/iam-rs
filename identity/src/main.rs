@@ -4,7 +4,7 @@ use clap::Parser;
 use identity::{
     auth::AuthServiceImpl,
     default::IdentityServiceImpl,
-    user::{UserServiceImpl, repo::PgUserRepo},
+    user::{UserServiceImpl, pg_repo::UserRepoImpl},
 };
 use proto::identity::{
     auth_service_server::AuthServiceServer, default_service_server::DefaultServiceServer,
@@ -38,7 +38,7 @@ struct Args {
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = Args::parse();
     // relational database connection pool
-    let user_repo = PgUserRepo::new(
+    let user_repo = UserRepoImpl::new(
         PgPoolOptions::new()
             .max_connections(args.pg_max_connections)
             .connect(&args.pg_url)

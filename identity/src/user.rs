@@ -1,10 +1,10 @@
 pub mod model;
-pub mod repo;
+pub mod pg_repo;
 pub mod user;
 
 use std::sync::Arc;
 
-use crate::user::repo::UserRepo;
+use crate::user::pg_repo::UserRepo;
 use proto::identity::user_service_server::UserService;
 use tonic::{Request, Response, Status};
 
