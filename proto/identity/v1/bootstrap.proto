@@ -1,0 +1,61 @@
+syntax = "proto3";
+package identity.v1;
+
+import "google/api/annotations.proto";
+import "buf/validate/validate.proto";
+
+service BootstrapService {
+  // Status 初始化状态
+  rpc Status(StatusRequest) returns (StatusResponse) {
+    option (google.api.http) = {get: "/api/v1/identity/bootstrap/status"};
+  }
+  // Initialize 服务初始化
+  rpc Initialize(InitializeRequest) returns (InitializeResponse) {
+    option (google.api.http) = {
+        post: "/api/v1/identity/bootstrap/initialize"
+        body: "*"
+    };
+  }
+  // Verify 验证初始化密钥
+  rpc Verify(VerifyRequest) returns (VerifyResponse) {
+    option (google.api.http) = {
+        post: "/api/v1/identity/bootstrap/verify"
+        body: "*"
+    };
+  }
+}
+
+message StatusRequest {
+}
+
+message StatusResponse {
+  int32 status = 1 [ // 0:未初始化, 1:初始化中, 2:已初始化
+    (buf.validate.field) = {
+      in = [0, 1, 2]
+    }
+  ];
+}
+
+message InitializeRequest {
+  string email = 1 [ // root账号邮箱
+    (buf.validate.field).string.email = true
+  ];
+  string mobile = 2 [ // root账号手机号
+    (buf.validate.field) = {
+      min_len = 11
+      max_len = 18
+    }
+  ];
+}
+
+message InitializeResponse {
+}
+
+message VerifyRequest {
+  string otp = 1 [ // 初始化密钥
+    (buf.validate.field).string.len = 6
+  ];
+}
+
+message VerifyResponse {
+}
