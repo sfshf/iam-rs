@@ -31,7 +31,9 @@ message StatusRequest {
 message StatusResponse {
   int32 status = 1 [ // 0:未初始化, 1:初始化中, 2:已初始化
     (buf.validate.field) = {
-      in = [0, 1, 2]
+        int32: {
+            in: [0, 1, 2]
+        }
     }
   ];
 }
@@ -41,10 +43,8 @@ message InitializeRequest {
     (buf.validate.field).string.email = true
   ];
   string mobile = 2 [ // root账号手机号
-    (buf.validate.field) = {
-      min_len = 11
-      max_len = 18
-    }
+    (buf.validate.field).string.min_len = 11,
+    (buf.validate.field).string.max_len = 18
   ];
 }
 

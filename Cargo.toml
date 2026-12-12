@@ -22,5 +22,5 @@ async-trait = { version = "0.1" }
 mockall = { version = "0.13" }
 chrono = { version = "0.4" }
 "uuid" = { version = "1", features = ["v4"] }
-prost-protovalidate = { version = "0.6", features = ["tonic"] }
-prost-protovalidate-build = { version = "0.6" }
+prost-protovalidate = { version = "0.7", features = ["tonic", "tonic-types"] }
+prost-protovalidate-build = { version = "0.7" }

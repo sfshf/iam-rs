@@ -10,7 +10,6 @@ prost.workspace = true
 prost-types.workspace = true
 tonic-prost.workspace = true
 
-
 [build-dependencies]
 tonic-prost-build.workspace = true
 prost-protovalidate-build.workspace = true

@@ -8,6 +8,7 @@ use crate::{
         user::{AddUserParam, UserQueries},
     },
 };
+use prost_protovalidate::Validator;
 use proto::identity::{
     InitializeRequest, InitializeResponse, StatusRequest, StatusResponse, VerifyRequest,
     VerifyResponse,
@@ -78,7 +79,9 @@ pub async fn initialize(
         if req.email.is_empty() {
             return Err(Status::invalid_argument(format!("empty email argument")));
         }
-
+        // Creating a Validator parses and caches rules under the hood
+        let validator = Validator::new();
+        validator.validate(&req)?;
         // 新建 root 账号
         let root = service
             .repo

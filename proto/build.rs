@@ -1,11 +1,4 @@
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-changed=aud/v1/aud.proto");
-    println!("cargo:rerun-if-changed=authz/v1/authz.proto");
-    println!("cargo:rerun-if-changed=domain/v1/domain.proto");
-    println!("cargo:rerun-if-changed=identity/v1/identity.proto");
-    println!("cargo:rerun-if-changed=event/v1/event.proto");
-
     // Optionally use protoc-gen-grpc-rust's protoc for prost. protoc-gen-grpc-rust will skip its
     // build when PROTOC_GEN_GRPC_RUST_NO_BUILD=1 (used in gRPC's CI), so we check that the binary
     // exists.
